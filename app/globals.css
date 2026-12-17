@@ -40,7 +40,7 @@ button{cursor:pointer}
 .orbit-two{width:210px;height:175px;transform:rotate(50deg);border-color:#69aaff44}
 .orb-caption{position:absolute;right:-15px;bottom:0;font-size:9px;letter-spacing:2px;line-height:1.6;color:#c2b7f5}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-12px) rotate(5deg)}}
-.section-heading{display:flex;align-items:end;justify-content:space-between;margin:30px 0 15px}
+.section-heading{display:flex;align-items:flex-end;justify-content:space-between;margin:30px 0 15px}
 .section-heading h2{font-size:18px;letter-spacing:-.4px;margin:7px 0 0}
 .live-label{font-size:9px;color:#9ca8c3;letter-spacing:1px}
 .stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -77,3 +77,24 @@ button{cursor:pointer}
 footer{display:flex;justify-content:space-between;gap:15px;color:#65718e;font-size:10px;margin-top:45px;padding:18px 0;border-top:1px solid #1d2740}
 @media(max-width:900px){.orb-wrap{right:1%;opacity:.55}.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){.sidebar{inset:auto 0 0;width:100%;height:67px;padding:7px 9px;display:block;border-right:0;border-top:1px solid var(--line);background:#0b1020f5}.brand,.nav-label,.sidebar-foot{display:none}.sidebar:before{content:"CETVERSE";display:block;position:absolute;top:-25px;left:14px;font-size:9px;letter-spacing:1.5px;color:#9d8bda}.nav-item{display:inline-flex;width:24%;justify-content:center;padding:11px 3px;margin:0 0.2%;font-size:10px;gap:5px}.main-area{margin:0;padding:22px 15px 92px}.topbar{align-items:flex-start}.topbar h1{font-size:21px}.profile{font-size:0}.profile-avatar{font-size:13px}.hero{padding:25px 21px;min-height:310px}.hero h2{font-size:39px}.orb-wrap{right:-95px;top:105px;opacity:.28;transform:scale(.8)}.hero-copy{max-width:100%}.stat-grid{grid-template-columns:1fr 1fr}.stat-card:last-child{grid-column:1/-1}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content-panel{padding:19px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.section-heading{align-items:flex-start}.live-label{display:none}footer{font-size:9px}}
+
+.chat-launcher{position:fixed;right:24px;bottom:24px;z-index:20;height:52px;min-width:52px;padding:0 16px;border:1px solid #a28cff;border-radius:16px;background:linear-gradient(135deg,#9b72ff,#4d82ef);color:white;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 14px 38px #6040bd66;font-weight:800}
+.chat-launcher span{font-size:20px}
+.chat-launcher b{font-size:12px}
+.chat-panel{position:fixed;right:24px;bottom:88px;z-index:19;width:min(380px,calc(100vw - 32px));height:min(520px,calc(100vh - 150px));border:1px solid #454f70;border-radius:20px;background:#0d1425f5;box-shadow:0 24px 70px #0009;backdrop-filter:blur(20px);display:flex;flex-direction:column;overflow:hidden}
+.chat-header{height:72px;padding:14px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.chat-header div{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center}
+.chat-header b{font-size:12px}.chat-header small{grid-column:2;color:#8793ae;margin-top:3px;font-size:10px}
+.chat-status{grid-row:1/3;width:9px;height:9px;border-radius:50%;background:#62dfc1;box-shadow:0 0 12px #62dfc1}
+.chat-close{width:32px;height:32px;border:1px solid var(--line);border-radius:9px;background:#171e31;color:#bbc4da}
+.chat-messages{flex:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:9px}
+.chat-message{max-width:88%;padding:10px 12px;border-radius:13px;font-size:12px;line-height:1.55}
+.chat-message.assistant{align-self:flex-start;background:#171f34;border:1px solid #293450;color:#dce3f5;border-bottom-left-radius:4px}
+.chat-message.user{align-self:flex-end;background:linear-gradient(135deg,#7656d9,#4777dc);color:white;border-bottom-right-radius:4px}
+.chat-loading{color:#9ba8c5}
+.chat-form{display:flex;gap:8px;padding:11px;border-top:1px solid var(--line)}
+.chat-form input{min-width:0;flex:1;border:1px solid #303b59;border-radius:11px;background:#090f1d;color:white;padding:11px 12px;outline:none}
+.chat-form input:focus{border-color:#9978ff}
+.chat-form button{width:41px;border:0;border-radius:11px;background:#8062ee;color:white;font-size:17px}
+.chat-form button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:650px){.chat-launcher{right:14px;bottom:78px}.chat-panel{right:16px;bottom:140px;height:min(480px,calc(100vh - 210px))}}

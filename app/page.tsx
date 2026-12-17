@@ -17,6 +17,11 @@ const branches = [
 
 type Section = "dashboard" | "predictor" | "cutoffs";
 
+type ChatMessage = {
+  role: "user" | "assistant";
+  content: string;
+};
+
 export default function Home() {
   const [section, setSection] = useState<Section>("dashboard");
   const [percentile, setPercentile] = useState("");
@@ -26,7 +31,15 @@ export default function Home() {
   const [year, setYear] = useState("2026-27");
   const [round, setRound] = useState("CAP Round I");
   const [searched, setSearched] = useState(false);
-  const [pdfName, setPdfName] = useState("");
+  const [chatOpen, setChatOpen] = useState(false);
+  const [chatInput, setChatInput] = useState("");
+  const [chatLoading, setChatLoading] = useState(false);
+  const [chatMessages, setChatMessages] = useState<ChatMessage[]>([
+    {
+      role: "assistant",
+      content: "Hi! Ask me about MHT-CET categories, branches, colleges or cutoff planning.",
+    },
+  ]);
 
   const validPercentile = useMemo(() => {
     if (!percentile.trim()) return false;
@@ -42,6 +55,46 @@ export default function Home() {
   function nav(next: Section) {
     setSection(next);
     setSearched(false);
+  }
+
+  async function sendChat() {
+    const message = chatInput.trim();
+    if (!message || chatLoading) return;
+
+    const nextMessages: ChatMessage[] = [...chatMessages, { role: "user", content: message }];
+    setChatMessages(nextMessages);
+    setChatInput("");
+    setChatLoading(true);
+
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: nextMessages }),
+      });
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "The assistant could not respond.");
+      }
+
+      setChatMessages((current) => [
+        ...current,
+        { role: "assistant", content: data.message },
+      ]);
+    } catch (error) {
+      setChatMessages((current) => [
+        ...current,
+        {
+          role: "assistant",
+          content: error instanceof Error
+            ? error.message
+            : "The assistant is unavailable right now.",
+        },
+      ]);
+    } finally {
+      setChatLoading(false);
+    }
   }
 
   return (
@@ -120,6 +173,46 @@ export default function Home() {
 
         <footer>© 2026 CETVERSE <span>Built for clearer college decisions.</span></footer>
       </section>
+
+      {chatOpen && (
+        <aside className="chat-panel" aria-label="ChatGPT admissions assistant">
+          <header className="chat-header">
+            <div>
+              <span className="chat-status" />
+              <b>CETVERSE AI</b>
+              <small>Admissions assistant</small>
+            </div>
+            <button type="button" className="chat-close" onClick={() => setChatOpen(false)} aria-label="Close assistant">×</button>
+          </header>
+          <div className="chat-messages">
+            {chatMessages.map((message, index) => (
+              <div key={`${message.role}-${index}`} className={`chat-message ${message.role}`}>
+                {message.content}
+              </div>
+            ))}
+            {chatLoading && <div className="chat-message assistant chat-loading">Thinking…</div>}
+          </div>
+          <form
+            className="chat-form"
+            onSubmit={(event) => {
+              event.preventDefault();
+              void sendChat();
+            }}
+          >
+            <input
+              value={chatInput}
+              onChange={(event) => setChatInput(event.target.value)}
+              placeholder="Ask about cutoffs..."
+              aria-label="Message CETVERSE AI"
+            />
+            <button type="submit" disabled={chatLoading || !chatInput.trim()} aria-label="Send message">→</button>
+          </form>
+        </aside>
+      )}
+      <button type="button" className="chat-launcher" onClick={() => setChatOpen((open) => !open)} aria-label={chatOpen ? "Close ChatGPT assistant" : "Open ChatGPT assistant"}>
+        <span>{chatOpen ? "×" : "✦"}</span>
+        {!chatOpen && <b>Ask AI</b>}
+      </button>
     </main>
   );
 }
